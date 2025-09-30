@@ -1,0 +1,19 @@
+<!-- templates/admin/index.html -->
+{% extends "admin/index.html" %}
+
+{% block content %}
+    <!-- Panel Personalizado para AgroVision -->
+    <div class="module">
+        <h2>Panel Personalizado</h2>
+        <p>
+            <!--
+              AQUÍ ESTÁ LA CORRECCIÓN:
+              Cambiamos 'admin_dashboard' por 'metricas'
+            -->
+            <a href="{% url 'metricas' %}">Ver Dashboard de Métricas</a>
+        </p>
+    </div>
+
+    <!-- Esto renderiza el contenido original del index del admin -->
+    {{ block.super }}
+{% endblock %}

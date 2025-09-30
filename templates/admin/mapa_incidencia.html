@@ -1,0 +1,79 @@
+<!-- templates/admin/mapa_incidencia.html (VERSIÓN CON ARCHIVOS LOCALES) -->
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Mapa de Incidencia | AgroVision Admin{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <!-- AHORA CARGAMOS EL CSS DE LEAFLET DESDE NUESTRA CARPETA STATIC -->
+  <link rel="stylesheet" href="{% static 'leaflet/leaflet.css' %}" />
+  <style>
+    #map {
+      height: 70vh;
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<h1>Mapa de Incidencia de Diagnósticos</h1>
+<p>Visualización de los reportes enviados por los productores.</p>
+
+<div id="map"></div>
+{% endblock %}
+
+{% block extrajs %}
+  <!-- AHORA CARGAMOS EL JS DE LEAFLET DESDE NUESTRA CARPETA STATIC -->
+  <script src="{% static 'leaflet/leaflet.js' %}"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // El resto del script es idéntico
+      const map = L.map('map').setView([12.8654, -85.2072], 7);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      fetch("{% url 'diagnosis_geojson_api' %}")
+        .then(response => response.json())
+        .then(data => {
+L.geoJSON(data, {
+    pointToLayer: function (feature, latlng) {
+        // Lógica de colores basada en el tipo de punto
+        let color = '#EA8E17'; // Naranja por defecto para la IA
+        if (feature.properties.tipo === 'Usuario') {
+            color = '#007bff'; // Azul para reportes de usuario
+        }
+
+        return L.circleMarker(latlng, {
+            radius: 8,
+            fillColor: color,
+            color: "#000",
+            weight: 1,
+            opacity: 1,
+            fillOpacity: 0.8
+        });
+    },
+    onEachFeature: function (feature, layer) {
+        // Creamos el pop-up dinámicamente
+        if (feature.properties) {
+            let popupContent = `
+                <strong>Problema:</strong> ${feature.properties.nombre}<br>
+                <strong>Fecha:</strong> ${feature.properties.fecha}<br>
+                <strong>Reportado por:</strong> ${feature.properties.usuario} (${feature.properties.tipo})
+            `;
+            // Añadimos la descripción si es un reporte de usuario
+            if (feature.properties.descripcion) {
+                popupContent += `<br><strong>Descripción:</strong> ${feature.properties.descripcion}`;
+            }
+            layer.bindPopup(popupContent);
+        }
+    }
+}).addTo(map);
+        })
+        .catch(error => console.error('Error al cargar los datos del mapa:', error));
+    });
+  </script>
+{% endblock %}

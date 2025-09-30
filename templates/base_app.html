@@ -1,0 +1,79 @@
+<!-- templates/base_app.html (VERSIÓN FINAL CORREGIDA) -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale:1.0">
+    <title>{% block title %}AgroVision{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+        <!-- AÑADE ESTAS DOS LÍNEAS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    {% block extra_styles %}{% endblock %}
+</head>
+<body>
+
+    <div id="loading-modal">
+        <div class="modal-content">
+            <h3>Procesando...</h3>
+            <p>Analizando la imagen con IA. Esto puede tardar unos segundos.</p>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <!-- 1. Encabezado (sin cambios) -->
+        <div class="sidebar-header">
+            <a href="{% url 'dashboard' %}"><h1>🌱 AgroVision</h1></a>
+        </div>
+
+        <!-- 2. Perfil de Usuario (¡NUEVA UBICACIÓN!) -->
+        <div class="sidebar-profile">
+            <p>Hola, {{ user.first_name|default:user.username }}</p>
+            <a href="{% url 'profile_update' %}" class="{% if request.resolver_match.url_name == 'profile_update' %}active{% endif %}">
+                 Mi Perfil
+            </a>
+        </div>
+
+        <!-- 3. Navegación Principal (sin cambios) -->
+        <ul class="sidebar-nav">
+            <li><a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Mi Panel</a></li>
+            <li><a href="{% url 'create_diagnosis' %}" class="{% if request.resolver_match.url_name == 'create_diagnosis' %}active{% endif %}">Realizar Diagnóstico</a></li>
+            <li><a href="{% url 'diagnosis_history' %}" class="{% if request.resolver_match.url_name == 'diagnosis_history' or request.resolver_match.url_name == 'diagnosis_detail' %}active{% endif %}">Historial de Diagnósticos</a></li>
+            <!-- Lógica para el nuevo módulo -->
+            {% if user.profile.role == 'productor' or user.profile.role == 'tecnico' or user.profile.role == 'agricola' %}
+                <li><a href="{% url 'ingresar_plaga' %}">Ingresar Plaga</a></li>
+            {% endif %}
+
+            <!-- ENLACE SOLO PARA ADMINS -->
+            {% if user.is_staff %}
+                <li style="border-top: 1px solid rgba(255,255,255,0.2); margin-top: 1em;">
+                    <a href="{% url 'metricas' %}" class="{% if request.resolver_match.url_name == 'metricas' %}active{% endif %}">
+                        Métricas (Admin)
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+
+        <!-- 4. Pie de página (SOLO CON CERRAR SESIÓN) -->
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}" class="logout-link"
+               hx-post="{% url 'logout' %}"
+               hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+               hx-target="body">
+               🚪 Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/htmx.org/dist/ext/head-support.js"></script>
+
+</body>
+</html>

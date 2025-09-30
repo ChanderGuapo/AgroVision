@@ -1,0 +1,30 @@
+<!-- templates/registration/login.html -->
+{% extends "base_auth.html" %}
+
+{% block title %}Iniciar Sesión - AgroVision{% endblock %}
+
+{% block content %}
+<div class="auth-header">
+    <h1>Iniciar Sesión</h1>
+    <p>Bienvenido de nuevo a AgroVision</p>
+</div>
+
+{% if form.errors %}
+    <p style="color: #dc3545; text-align: center; margin-bottom: 1rem;">Tu usuario o contraseña son incorrectos. Inténtalo de nuevo.</p>
+{% endif %}
+
+<form class="auth-form" method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    <!-- Django renderizará los campos 'username' y 'password' aquí -->
+    {{ form.as_p }}
+
+    <button type="submit" class="submit-btn">Ingresar</button>
+</form>
+
+<div class="auth-link">
+    <p>¿No tienes una cuenta? <a href="{% url 'register' %}">Regístrate aquí</a></p>
+    <!-- Más adelante puedes añadir aquí el enlace para recuperar contraseña -->
+    <!-- <a href="#">¿Olvidaste tu contraseña?</a> -->
+</div>
+{% endblock %}

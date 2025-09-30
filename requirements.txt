@@ -1,0 +1,20 @@
+# Django Framework
+django~=5.2
+
+# Integración con HTMX
+django-htmx~=1.17
+
+# API de Google Gemini para diagnósticos de IA
+google-generativeai~=0.5
+
+# Manejo de variables de entorno desde archivos .env
+python-dotenv~=1.0
+
+# Driver/Adaptador para la base de datos PostgreSQL
+psycopg2-binary~=2.9
+
+# Manejo de imágenes (requerido por ImageField de Django)
+Pillow~=10.3
+
+# Servidor WSGI para producción (estándar en la industria)
+gunicorn~=22.0

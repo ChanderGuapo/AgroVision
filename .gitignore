@@ -1,0 +1,30 @@
+# Archivos de Secretos y Configuración Local
+# ¡LO MÁS IMPORTANTE! Nunca subir el archivo con claves de API.
+.env
+
+# Entorno Virtual de Python
+# Ignora toda la carpeta del entorno virtual.
+venv/
+.venv/
+__pycache__/
+
+# Base de datos de desarrollo de SQLite
+db.sqlite3
+
+# Archivos de medios subidos por los usuarios
+# Generalmente no se versionan, se guardan en un almacenamiento externo.
+/media/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos generados por editores de código
+.vscode/
+.idea/
+
+# Archivos de registro (logs)
+*.log
+
+# Archivos de caché de Django
+*.pyc

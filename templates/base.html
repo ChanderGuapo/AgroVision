@@ -1,0 +1,59 @@
+<!-- templates/base_app.html (VERSIÓN ACTUALIZADA PARA SPRINT 2) -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale:1.0">
+    <title>{% block title %}AgroVision{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% block extra_styles %}{% endblock %}
+</head>
+<body>
+    <div id="loading-modal">
+        <div class="modal-content">
+            <h3>Procesando...</h3>
+            <p>Analizando la imagen con IA. Esto puede tardar unos segundos.</p>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="{% url 'dashboard' %}"><h1>🌱 AgroVision</h1></a></div>
+        <ul class="sidebar-nav">
+            <li><a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Mi Panel</a></li>
+            <li><a href="{% url 'create_diagnosis' %}" class="{% if request.resolver_match.url_name == 'create_diagnosis' %}active{% endif %}">Realizar Diagnóstico</a></li>
+            <!-- ENLACE CORREGIDO -->
+            <li><a href="{% url 'diagnosis_history' %}" class="{% if request.resolver_match.url_name == 'diagnosis_history' %}active{% endif %}">Historial de Diagnósticos</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <!-- NUEVA SECCIÓN DE PERFIL -->
+            <div class="user-profile-section">
+                <p>Hola, {{ user.first_name|default:user.username }}</p>
+                <a href="{% url 'profile_update' %}" class="profile-link {% if request.resolver_match.url_name == 'profile_update' %}active{% endif %}">⚙️ Mi Perfil</a>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-link"
+               hx-post="{% url 'logout' %}"
+               hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+               hx-target="body">🚪 Cerrar Sesión</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% if messages %}
+            <div class="messages-container">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        <!-- El contenido específico irá aquí -->
+        {% endblock %}
+    </main>
+
+    <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/htmx.org/dist/ext/head-support.js"></script>
+
+</body>
+</html>

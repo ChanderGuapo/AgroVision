@@ -1,0 +1,1104 @@
+:root {
+            --color-bg-main: #E8F1EE; --color-sidebar-bg: #0E3B12; --color-card-bg: #FFFFFF; --color-text-light: #E8F1EE; --color-text-dark: #0E3B12; --color-primary: #A5A253; --color-accent-active: #4AAF47; --color-cta-strong: #EA8E17; --color-sidebar-hover: rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--color-bg-main); color: var(--color-text-dark); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background-color: var(--color-sidebar-bg); color: var(--color-text-light); display: flex; flex-direction: column; padding: 1.5em 0; }
+        .sidebar-header { padding: 0 1.5em; margin-bottom: 2.5em; }
+        .sidebar-header a { color: inherit; text-decoration: none; }
+        .sidebar-header h1 { font-size: 1.8em; display: flex; align-items: center; gap: 0.5em; }
+        .sidebar-nav { list-style: none; flex-grow: 1; }
+        .sidebar-nav a { display: block; color: var(--color-text-light); text-decoration: none; padding: 1em 1.5em; font-weight: 500; border-left: 4px solid transparent; transition: background-color 0.2s ease, border-left-color 0.2s ease; }
+        .sidebar-nav a:hover { background-color: var(--color-sidebar-hover); }
+        .sidebar-nav a.active { background-color: var(--color-sidebar-hover); border-left-color: var(--color-accent-active); font-weight: 700; }
+        .sidebar-footer { padding: 0 1.5em; }
+        .sidebar-footer a { display: block; color: var(--color-text-light); text-decoration: none; padding: 1em 0; opacity: 0.8; transition: opacity 0.2s ease; }
+        .sidebar-footer a:hover { opacity: 1; }
+        .main-content { flex-grow: 1; padding: 2.5em; overflow-y: auto; }
+        .content-header { margin-bottom: 2em; }
+        .content-header h2 { font-size: 2.5em; margin: 0; }
+        .content-header p { font-size: 1.2em; color: #555; }
+
+
+        /* --- ESTILOS DE LA REJILLA DEL DASHBOARD (MODIFICADOS) --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5em;
+        }
+        .card { background-color: var(--color-card-bg); padding: 1.5em; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .card h3 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 0.5em; margin-bottom: 1em; }
+        .stat-item { text-align: center; }
+        .stat-item .value { font-size: 2.5em; font-weight: 700; color: var(--color-accent-active); }
+        .stat-item .label { font-size: 1em; color: #666; }
+        .diagnosis-summary p { margin: 0.5em 0; }
+        .diagnosis-summary strong { color: var(--color-primary); }
+        .cta-card { background: linear-gradient(135deg, var(--color-primary), var(--color-accent-active)); color: white; text-align: center; justify-content: center; }
+        .cta-card h3 { color: white; border-bottom-color: rgba(255,255,255,0.3); }
+        .cta-button { background-color: var(--color-cta-strong); color: var(--color-text-light); font-size: 1.1em; font-weight: bold; text-decoration: none; padding: 0.8em 2em; border-radius: 50px; cursor: pointer; transition: transform 0.2s ease-out; display: inline-block; text-align: center; }
+        .cta-button:hover { transform: translateY(-2px); }
+
+        /* --- ESTILOS PARA LA TARJETA DEL MAPA (MODIFICADOS) --- */
+        .map-card {
+            grid-column: 1 / -1; /* ¡LA CLAVE! Hace que esta tarjeta ocupe todo el ancho */
+            margin-top: 1.5em; /* Añade un espacio extra arriba para separarla */
+            padding: 1.5em;
+            overflow: hidden;
+        }
+        .map-card svg {
+            width: 100%;
+            max-height: 250px; /* Limita la altura máxima para que no sea demasiado grande */
+            object-fit: contain; /* Asegura que el mapa se vea completo */
+        }
+        .map-card .nicaragua-map-path {
+            fill: var(--color-primary);
+            stroke: var(--color-sidebar-bg);
+            stroke-width: 2;
+        }
+
+        /* --- ESTILOS PARA LA TARJETA DEL FORMULARIO DE DIAGNÓSTICO --- */
+        .form-card {
+            background-color: var(--color-card-bg);
+            padding: 2.5em;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            max-width: 600px; /* Limita el ancho para mejor legibilidad */
+            margin: 0 auto; /* Centra la tarjeta */
+        }
+        .form-card h3 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 1.8em;
+            margin-bottom: 0.5em;
+        }
+        .form-card .instructions {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2.5em;
+        }
+
+        /* Estilo para el contenedor del input de archivo */
+        .form-card p {
+            text-align: left; /* Alinea las etiquetas de Django a la izquierda */
+        }
+
+        /* Estilo personalizado para el input de archivo */
+        .file-upload-wrapper {
+            text-align: center; /* Centra los elementos dentro de este div */
+            margin-bottom: 2em;
+        }
+        .file-upload-label {
+            display: inline-block;
+            padding: 0.8em 2em;
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+        .file-upload-label:hover {
+            background-color: var(--color-accent-active);
+        }
+        #fileNameDisplay {
+            margin-top: 1em;
+            font-style: italic;
+            color: #333;
+            text-align: center;
+        }
+
+        /* Botón de envío del formulario */
+        .submit-button {
+            background-color: var(--color-cta-strong);
+            color: var(--color-text-light);
+            font-size: 1.2em;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 0.8em 2.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+            display: block; /* Lo hacemos un bloque para centrarlo con margin */
+            margin: 2em auto 0 auto; /* Margen superior y centrado horizontal */
+            box-shadow: 0 4px 10px rgba(234, 142, 23, 0.4);
+        }
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(234, 142, 23, 0.5);
+        }
+
+        /* --- FIN DE LOS NUEVOS ESTILOS AÑADIDOS --- */
+
+
+
+        /* --- INICIO DE NUEVOS ESTILOS PARA LA PÁGINA DE RESULTADOS --- */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Una columna por defecto para móviles */
+    gap: 2em;
+}
+/* En pantallas más grandes, cambiamos a dos columnas */
+@media (min-width: 992px) {
+    .result-grid {
+        grid-template-columns: 1fr 2fr; /* Columna de imagen más pequeña, resultados más grande */
+    }
+}
+
+/* Tarjeta de la imagen */
+.image-card img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.image-card .image-caption {
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 1em;
+    text-align: center;
+}
+
+/* Tarjeta de resultados */
+.result-details .detail-item {
+    margin-bottom: 1.5em;
+}
+.result-details .detail-label {
+    display: block;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 0.25em;
+}
+.result-details .detail-value {
+    font-size: 1.1em;
+}
+
+/* Estilo para el nivel de confianza */
+.confidence-badge {
+    display: inline-block;
+    padding: 0.3em 0.8em;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+.confidence-badge.alta { background-color: #d4edda; color: #155724; }
+.confidence-badge.media { background-color: #fff3cd; color: #856404; }
+.confidence-badge.baja { background-color: #f8d7da; color: #721c24; }
+
+/* Sección de tratamiento sugerido y prevención */
+.treatment-plan, .preventive-plan {
+    background-color: var(--color-bg-main);
+    padding: 1.5em;
+    border-radius: 8px;
+}
+.treatment-plan {
+    border-left: 4px solid var(--color-accent-active);
+}
+.preventive-plan {
+    border-left: 4px solid var(--color-primary);
+}
+
+/* Botón para nueva acción */
+.action-button {
+    background-color: var(--color-cta-strong);
+    color: var(--color-text-light);
+    font-size: 1.1em;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 0.8em 2em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+    display: inline-block;
+    margin-top: 1.5em;
+}
+.action-button:hover {
+    transform: translateY(-2px);
+}
+
+/* --- FIN DE NUEVOS ESTILOS --- */
+
+
+
+
+/* Contenedor para centrar el botón */
+.action-button-wrapper {
+    text-align: center; /* Centra el contenido */
+    margin-top: 2em; /* Añade espacio arriba */
+}
+
+/* Botón para nueva acción (MODIFICADO) */
+.action-button {
+    background-color: var(--color-cta-strong);
+    color: var(--color-text-light);
+    font-size: 1.1em;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 0.8em 2em;
+    border: none; /* Aseguramos que no tenga borde */
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+    display: inline-block; /* Mantenemos inline-block */
+}
+.action-button:hover {
+    transform: translateY(-2px);
+}
+
+
+
+/* Estilos para la lista de tratamiento/prevención */
+.treatment-plan ol, .preventive-plan ol {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.treatment-plan li, .preventive-plan li {
+    margin-bottom: 0.8em; /* Espacio entre cada punto de la lista */
+}
+
+.treatment-plan li:last-child, .preventive-plan li:last-child {
+    margin-bottom: 0; /* Quita el margen del último elemento */
+}
+
+
+
+/* --- INICIO DE NUEVOS ESTILOS PARA LOGIN Y REGISTRO --- */
+
+/* Body para las páginas de autenticación */
+.auth-body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--color-secondary-light);
+    color: var(--color-text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Contenedor principal del formulario */
+.auth-container {
+    background-color: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Encabezado del formulario */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.auth-header h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-primary-dark);
+    font-size: 2.2rem;
+    margin: 0;
+}
+.auth-header p {
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* Estructura del formulario de Django ({{ form.as_p }} genera <p>) */
+.auth-form p {
+    margin-bottom: 1.5rem;
+}
+.auth-form label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    display: block;
+}
+.auth-form input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #A5D6A7;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.auth-form input:focus {
+    outline: none;
+    border-color: #A5D6A7;
+    box-shadow: 0 0 0 3px rgba(74, 175, 71, 0.2);
+}
+
+/* Mensajes de error de Django */
+.errorlist {
+    list-style-type: none;
+    padding: 0;
+    color: #dc3545;
+    font-size: 0.9em;
+    margin-top: 0.5em;
+}
+
+/* Botón de envío */
+form.auth-form .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--color-cta-strong); /* ¡CORREGIDO! Usamos la variable naranja que sí existe */
+    color: var(--color-text-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 1rem;
+}
+form.auth-form .submit-btn:hover {
+    background-color: #d17e15;
+    transform: translateY(-2px);
+}
+
+/* Enlace para acción alternativa (registro, etc.) */
+.auth-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    font-size: 0.9rem;
+}
+.auth-link a {
+    color: var(--color-secondary-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .auth-container { padding: 2rem 1.5rem; }
+    .auth-header h1 { font-size: 1.8rem; }
+}
+
+/* --- FIN DE NUEVOS ESTILOS --- */
+
+
+.form-group .errorlist {
+    list-style-type: none;
+    padding: 0;
+    color: var(--error-color);
+    font-size: 0.8em;
+    margin-top: 0.3em;
+}
+.helptext {
+    font-size: 0.8em;
+    color: #666;
+    margin-top: 0.5em;
+    list-style-type: none;
+    padding-left: 0;
+}
+.helptext ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+/* El body de las páginas de auth debe tener la clase 'auth-body' */
+body.auth-body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--secondary-light);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+    margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- INICIO DE ESTILOS AÑADIDOS PARA PÁGINAS DE AUTENTICACIÓN --- */
+
+/* Este estilo se aplica al <body> de las páginas de login y registro */
+.auth-body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--color-secondary-light);
+    color: var(--color-text-dark);
+    display: flex; /* Centra el contenido */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+    margin: 0;
+}
+
+/* Contenedor principal para el formulario */
+.form-container {
+    background-color: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 550px; /* Ancho del formulario de registro */
+}
+
+/* Encabezado del formulario */
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.form-header h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-primary-dark);
+    font-size: 2.2rem;
+    margin: 0;
+}
+.form-header p {
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* Estructura del Formulario */
+.registration-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+/* Fila de dos columnas */
+.registration-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo de Etiquetas, Inputs y Selects */
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+}
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #A5D6A7; /* <-- LÍNEA MODIFICADA */
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #A5D6A7; /* <-- LÍNEA MODIFICADA */
+    box-shadow: 0 0 0 3px rgba(74, 175, 71, 0.2);
+}
+
+/* Botón de envío */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--color-contrast-strong);
+    color: var(--color-text-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 1rem;
+}
+.submit-btn:hover {
+    background-color: #d17e15;
+    transform: translateY(-2px);
+}
+
+/* Enlace inferior */
+.login-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+.login-link a {
+    color: var(--secondary-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para los errores de Django */
+.form-group .errorlist {
+    list-style-type: none;
+    padding: 0;
+    color: var(--error-color, #d93025);
+    font-size: 0.8em;
+    margin-top: 0.3em;
+}
+.helptext {
+    font-size: 0.8em;
+    color: #666;
+    margin-top: 0.5em;
+    list-style-type: none;
+    padding-left: 0;
+}
+ .helptext ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Responsive para la rejilla del registro */
+@media (max-width: 600px) {
+    .registration-form .form-row {
+        grid-template-columns: 1fr;
+    }
+    .form-container {
+        padding: 2rem 1.5rem;
+    }
+    .form-header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- FIN DE ESTILOS AÑADIDOS --- */
+
+
+
+
+/* --- INICIO DE ESTILOS PARA LA TARJETA DEL MAPA (VERSIÓN CORREGIDA) --- */
+
+.map-card {
+    grid-column: 1 / -1;
+    margin-top: 1.5em;
+    /* El 'display: flex' heredado de .card está bien */
+}
+
+.map-card h3 {
+    /* Estilos para el título si los necesitas */
+}
+
+/*
+  Este nuevo div contenedor nos dará más control sobre la imagen.
+  Hacemos que ocupe todo el espacio vertical disponible en la tarjeta.
+*/
+.map-image-container {
+    flex-grow: 1; /* ¡LA CLAVE! Ocupa el espacio restante */
+    display: flex; /* Para centrar la imagen dentro de él */
+    align-items: center;
+    justify-content: center;
+    margin-top: 1em;
+}
+
+.map-image-container img {
+    width: 100%; /* La imagen ocupa el 100% del ancho de su contenedor */
+    max-width: 800px; /* Un límite para que no sea gigantesca en pantallas muy grandes */
+    height: auto; /* Mantiene la proporción de la imagen */
+    object-fit: contain;
+}
+
+/* --- FIN DE ESTILOS DEL MAPA --- */
+
+
+
+
+
+
+
+/* --- INICIO DE ESTILOS PARA EL MODAL DE CARGA (VERSIÓN FINAL Y CORRECTA) --- */
+
+/*
+  El modal en sí. Ocupa toda la pantalla.
+  Lo controlaremos con opacidad y visibilidad.
+*/
+#loading-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(14, 59, 18, 0.7);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Por defecto, está oculto y se desvanece suavemente */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+/*
+  La clase .htmx-request es añadida por HTMX AL ELEMENTO QUE HACE LA PETICIÓN
+  (en nuestro caso, el <form>). Esta regla dice: "Cuando el formulario
+  esté en estado de petición, haz que el indicador (#loading-modal) sea visible."
+*/
+.htmx-request #loading-modal {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+    background: var(--color-card-bg);
+    color: var(--color-text-dark);
+    padding: 2em 3em;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* --- FIN DE ESTILOS DEL MODAL --- */
+
+
+
+
+
+
+
+/* --- INICIO DE ESTILOS PARA ICONOS FONT AWESOME --- */
+
+/* Estilo general para los iconos de las secciones */
+.step-item i, .benefit-card i {
+    font-size: 3.5rem; /* Tamaño grande para los iconos */
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+}
+
+.benefit-card i {
+    font-size: 2.5rem; /* Un poco más pequeños en las tarjetas de beneficios */
+    color: var(--color-accent-active);
+    width: 60px; /* Ancho fijo para alinear el texto */
+}
+
+/* Estilo para los iconos de redes sociales */
+.social-icons i {
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover i {
+    color: var(--color-green-dark); /* Color al pasar el mouse */
+}
+
+/* --- FIN DE ESTILOS PARA ICONOS --- */
+
+/* --- INICIO DE ESTILOS PARA LA PÁGINA DE DETALLE DE DIAGNÓSTICO --- */
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2em;
+}
+
+.back-button {
+    background-color: #6c757d; /* Un gris neutro */
+    color: white;
+    padding: 0.6em 1.2em;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: #5a6268;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Una columna por defecto */
+    gap: 2em;
+}
+
+/* En pantallas más grandes, pasamos a dos columnas */
+@media (min-width: 992px) {
+    .detail-grid {
+        grid-template-columns: 1fr 2fr; /* Columna de imagen más pequeña */
+    }
+}
+
+.detail-card {
+    background-color: var(--color-card-bg);
+    padding: 2em;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.detail-card h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 1.5em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5em;
+}
+
+.analyzed-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1em;
+}
+
+.image-caption {
+    text-align: center;
+    color: #777;
+    font-size: 0.9em;
+}
+
+.detail-section {
+    margin-bottom: 1.5em;
+}
+
+.detail-label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 0.4em;
+    font-size: 0.9em;
+}
+
+.detail-value {
+    font-size: 1.1em;
+}
+
+.treatment-box {
+    background-color: #f0f7f1; /* Un verde muy claro */
+    padding: 1.5em;
+    border-radius: 8px;
+    margin-top: 1em;
+}
+
+.treatment-box ol {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.treatment-box li {
+    margin-bottom: 0.8em;
+}
+.treatment-box li:last-child {
+    margin-bottom: 0;
+}
+
+/* --- FIN DE ESTILOS PARA LA PÁGINA DE DETALLE --- */
+
+/* --- INICIO DE ESTILOS PARA LA PÁGINA DE HISTORIAL --- */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em; /* Espacio entre cada tarjeta */
+}
+
+.history-card {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    padding: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.history-card-image {
+    width: 150px;
+    height: 100px;
+    flex-shrink: 0; /* Evita que la imagen se encoja */
+}
+
+.history-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen llene el espacio sin deformarse */
+    border-radius: 8px;
+}
+
+.history-card-info {
+    flex-grow: 1; /* Ocupa el espacio restante */
+}
+
+.history-card-info h3 {
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    font-size: 1.3em;
+}
+
+.history-card-info p {
+    margin: 0.25em 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.history-card-action {
+    margin-left: auto; /* Empuja el botón hacia la derecha */
+}
+
+/* Estilo de botón reutilizable */
+.button-primary {
+    background-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    padding: 0.7em 1.5em;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.button-primary:hover {
+    background-color: var(--color-accent-active);
+}
+
+/* Tarjeta para cuando no hay diagnósticos */
+.card-empty-state {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    padding: 3em 2em;
+    text-align: center;
+    border: 2px dashed #ccc;
+}
+
+.card-empty-state h2 {
+    margin-top: 0;
+    margin-bottom: 0.5em;
+}
+
+.card-empty-state p {
+    margin-bottom: 1.5em;
+    color: #666;
+}
+
+/* Botón de éxito reutilizable */
+.button-success {
+    background-color: var(--color-accent-active);
+    color: white;
+    text-decoration: none;
+    padding: 0.8em 2em;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+.button-success:hover {
+    transform: translateY(-2px);
+}
+
+/* --- FIN DE ESTILOS PARA LA PÁGINA DE HISTORIAL --- */
+
+/* --- INICIO DE ESTILOS PARA LA PÁGINA DE PERFIL --- */
+
+.profile-form-card {
+    background-color: var(--color-card-bg);
+    padding: 2.5em;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-fieldset {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5em;
+    margin-bottom: 2em;
+}
+
+.form-fieldset legend {
+    font-weight: bold;
+    color: var(--color-primary);
+    padding: 0 0.5em;
+    width: auto; /* Ajusta el ancho al contenido */
+    font-size: 1.2em;
+}
+
+.form-fieldset p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1em;
+}
+
+.form-fieldset label {
+    margin-bottom: 0.5em;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+.form-fieldset input,
+.form-fieldset select {
+    padding: 0.8em;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+/* Contenedor para mensajes de Django */
+.messages-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+}
+.message {
+    padding: 1em 1.5em;
+    margin-bottom: 1em;
+    border-radius: 8px;
+    color: white;
+    min-width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.message.success { background-color: var(--color-accent-active); }
+.message.error { background-color: #dc3545; }
+.message.warning { background-color: #ffc107; color: #333; }
+.message.info { background-color: #17a2b8; }
+
+/* --- FIN DE ESTILOS PARA LA PÁGINA DE PERFIL --- */
+
+
+/* --- INICIO DE ESTILOS RESPONSIVE --- */
+
+/* Aplicamos estos estilos en pantallas de 768px de ancho o menos (tablets y móviles) */
+@media (max-width: 768px) {
+
+    /* --- 1. AJUSTES PARA LA PÁGINA DE HISTORIAL --- */
+
+    .history-card {
+        /* Cambiamos la dirección de flexbox a columna para apilar los elementos */
+        flex-direction: column;
+        /* Alineamos los elementos al inicio (izquierda) */
+        align-items: flex-start;
+        gap: 1em; /* Añadimos un poco de espacio entre los elementos apilados */
+    }
+
+    .history-card-image {
+        /* La imagen ocupará todo el ancho de la tarjeta */
+        width: 100%;
+        /* Le damos una altura fija para que no sea demasiado alta */
+        height: 180px;
+    }
+
+    .history-card-action {
+        /* Quitamos el margen que empujaba el botón a la derecha */
+        margin-left: 0;
+        /* Hacemos que el contenedor del botón ocupe todo el ancho */
+        width: 100%;
+        /* Centramos el botón dentro de su contenedor */
+        text-align: center;
+        margin-top: 0.5em; /* Un poco de espacio extra arriba */
+    }
+
+    /* --- 2. AJUSTES PARA LA PÁGINA DE DETALLE --- */
+
+    /* Tu rejilla principal ya es responsive por defecto, pero mejoramos el header */
+    .detail-header {
+        /* Apilamos el título y el botón "Volver" */
+        flex-direction: column;
+        /* Alineamos todo a la izquierda */
+        align-items: flex-start;
+        gap: 1em; /* Espacio entre el bloque de título y el botón */
+    }
+
+    .main-content {
+        /* Reducimos un poco el padding en móviles para dar más espacio al contenido */
+        padding: 1.5em;
+    }
+
+}
+
+/* --- FIN DE ESTILOS RESPONSIVE --- */
+
+
+/* --- INICIO DE ESTILOS PARA SIDEBAR MEJORADO (VERSIÓN POSICIÓN ORIGINAL + ANIMACIÓN COMPLETA) --- */
+
+/* 1. Contenedor de la sección de perfil: RESTAURAMOS EL PADDING */
+/* Este padding establece la posición indentada original para todo su contenido. */
+.sidebar-profile {
+    padding: 0 1.5em;
+    margin-bottom: 1.5em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5em;
+}
+
+/* 2. Párrafo "Hola, [usuario]": No necesita cambios */
+/* Hereda la indentación de su padre (.sidebar-profile) */
+.sidebar-profile p {
+    color: var(--color-text-light);
+    opacity: 0.7;
+    margin: 0 0 0.5em 0;
+    font-size: 0.9em;
+}
+
+/* 3. Enlace "Mi Perfil": LA CLAVE ESTÁ AQUÍ */
+.sidebar-profile a {
+    display: block; /* Necesario para que ocupe espacio y acepte márgenes/padding */
+
+    /* TRUCO DE MÁRGENES NEGATIVOS: */
+    /* El enlace "escapa" del padding de su contenedor para que su fondo llegue a los bordes. */
+    margin-left: -1.5em;
+    margin-right: -1.5em;
+
+    /* AÑADIMOS EL PADDING DE VUELTA: */
+    /* Ahora que el fondo está estirado, empujamos el TEXTO de vuelta a su posición original. */
+    padding-left: 1.5em;
+    padding-right: 1.5em;
+    padding-top: 1em;    /* Padding vertical igual a los otros botones */
+    padding-bottom: 1em; /* Padding vertical igual a los otros botones */
+
+    /* Mantenemos los estilos de animación de los otros botones */
+    border-left: 4px solid transparent;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease, border-left-color 0.2s ease;
+}
+
+/* El efecto HOVER que abarca todo el ancho */
+.sidebar-profile a:hover {
+    background-color: var(--color-sidebar-hover);
+}
+
+/* El estado ACTIVO con la línea vertical verde */
+.sidebar-profile a.active {
+    background-color: var(--color-sidebar-hover);
+    border-left-color: var(--color-accent-active);
+}
+
+
+/* Estilos para el enlace de cerrar sesión (sin cambios) */
+.sidebar-footer .logout-link {
+    color: #ffc107;
+    text-decoration: none;
+    padding: 1em 0;
+    display: block;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+.sidebar-footer .logout-link:hover {
+    opacity: 1;
+}
+
+/* --- FIN DE ESTILOS PARA SIDEBAR MEJORADO --- */

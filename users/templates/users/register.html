@@ -1,0 +1,80 @@
+{% extends "base_auth.html" %}
+
+{% block content %}
+<div class="auth-header">
+    <h1>Crea tu cuenta en AgroVision</h1>
+    <p>Únete a la comunidad de agricultores líderes.</p>
+</div>
+
+<form class="auth-form" method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="form-grid">
+        <!-- Username -->
+        <div class="form-group">
+            {{ form.username.label_tag }}
+            {{ form.username }} <!-- Ahora se renderiza sin widget_tweaks -->
+            {{ form.username.errors }}
+        </div>
+
+        <!-- Nombre Completo -->
+        <div class="form-group">
+            {{ form.first_name.label_tag }}
+            {{ form.first_name }}
+            {{ form.first_name.errors }}
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+
+        <!-- Contraseñas en una fila -->
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </div>
+            <div class="form-group">
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+        </div>
+        {{ form.password1.help_text }}
+
+            <div class="form-group">
+                {{ form.role.label_tag }}
+                {{ form.role }}
+                {{ form.role.errors }}
+            </div>
+
+        <!-- Ubicación en una fila -->
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.state.label_tag }}
+                {{ form.state }}
+                {{ form.state.errors }}
+            </div>
+
+        <div id="municipality-select-wrapper">
+            <div class="form-group">
+                {{ form.municipality.label_tag }}
+                {{ form.municipality }}
+                {{ form.municipality.errors }}
+            </div>
+        </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">Crear Cuenta</button>
+    </div>
+</form>
+
+<div class="login-link">
+    <p>¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia Sesión</a></p>
+</div>
+{% endblock %}

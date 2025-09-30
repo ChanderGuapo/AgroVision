@@ -1,0 +1,17 @@
+<!-- users/templates/users/partials/municipality_options.html -->
+
+<!--
+  Ahora devolvemos el div contenedor completo, incluyendo
+  la estructura .form-group y el select con las nuevas opciones.
+-->
+<div id="municipality-select-wrapper">
+    <div class="form-group">
+        <label for="id_municipality">Municipio</label>
+        <select name="municipality" id="id_municipality" required>
+            <option value="" selected>Selecciona uno...</option>
+            {% for key, value in municipalities %}
+                <option value="{{ key }}">{{ value }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>

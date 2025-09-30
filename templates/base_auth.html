@@ -1,0 +1,26 @@
+<!-- templates/base_auth.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts para Montserrat y Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Enlace a nuestro CSS principal de la app -->
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
+
+    <title>{% block title %}AgroVision{% endblock %}</title>
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        {% block content %}
+        <!-- El contenido del formulario de login o registro irá aquí -->
+        {% endblock %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!-- users/templates/users/profile_update.html -->
+{% extends "base_app.html" %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h2>Mi Perfil</h2>
+    <p>Actualiza tu información personal y de ubicación.</p>
+</div>
+
+<div class="profile-form-card">
+    <form method="POST">
+        {% csrf_token %}
+        <fieldset class="form-fieldset">
+            <legend>Información de la Cuenta</legend>
+            {{ user_form.as_p }}
+        </fieldset>
+        <fieldset class="form-fieldset">
+            <legend>Ubicación</legend>
+            {{ profile_form.as_p }}
+        </fieldset>
+        <button type="submit" class="button-primary">Guardar Cambios</button>
+    </form>
+</div>
+{% endblock %}

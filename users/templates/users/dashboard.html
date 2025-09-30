@@ -1,0 +1,105 @@
+<!-- users/templates/users/dashboard.html -->
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}Panel de Control - AgroVision{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>Panel de Control</h2>
+    <p>Un resumen de tu actividad reciente, ¡Bienvenido de nuevo, {{ user.first_name|default:user.username }}!</p>
+</header>
+
+<!-- Rejilla para las tarjetas superiores -->
+<div class="dashboard-grid">
+    <!-- Tarjeta "Nuevo Diagnóstico" (sin cambios) -->
+    <div class="card cta-card">
+        <h3>¿Listo para Proteger tu Cultivo?</h3>
+        <p>Sube una foto y obtén un análisis al instante.</p>
+        <a href="{% url 'create_diagnosis' %}" class="cta-button" style="margin-top: 1em;">+ Nuevo Diagnóstico</a>
+    </div>
+
+    <!-- ====================================================== -->
+    <!--           TARJETA "ÚLTIMO DIAGNÓSTICO" DINÁMICA         -->
+    <!-- ====================================================== -->
+    <div class="card diagnosis-summary">
+        <h3>Último Diagnóstico</h3>
+
+        {% if latest_diagnosis %}
+            <!-- Si existe un último diagnóstico, mostramos sus datos -->
+            <p><strong>Plaga/Enfermedad:</strong> {{ latest_diagnosis.result.enfermedad_o_plaga|default:"No especificado" }}</p>
+            <p><strong>Fecha:</strong> {{ latest_diagnosis.created_at|date:"d M Y, P" }}</p>
+
+            <a href="{% url 'diagnosis_detail' pk=latest_diagnosis.pk %}" class="cta-button" style="margin-top: auto; background-color: var(--color-primary);">
+                Ver detalles completos →
+            </a>
+        {% else %}
+            <!-- Si no hay diagnósticos, mostramos el mensaje original -->
+            <p><i>Aún no has realizado diagnósticos.</i></p>
+        {% endif %}
+    </div>
+    <!-- ====================================================== -->
+
+
+    <!-- ====================================================== -->
+    <!--         TARJETA "DIAGNÓSTICOS ESTE MES" DINÁMICA        -->
+    <!-- ====================================================== -->
+    <div class="card stat-item">
+        <h3>Diagnósticos este Mes</h3>
+        <!-- Usamos la variable que contamos en la vista -->
+        <p class="value">{{ monthly_count }}</p>
+        <p class="label">Total de análisis realizados</p>
+    </div>
+    <!-- ====================================================== -->
+</div>
+
+
+<!-- ====================================================== -->
+<!--     INICIO DE LA TARJETA DEL MAPA INTERACTIVO            -->
+<!-- ====================================================== -->
+<div class="card map-card">
+    <h3>Ubicación de Actividad</h3>
+    <!-- Contenedor donde se dibujará el mapa -->
+    <div id="dashboard-map" style="height: 400px; width: 100%; border-radius: 8px;"></div>
+</div>
+<!-- ====================================================== -->
+
+<!-- Añadimos el script de Leaflet al final del bloque -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Obtenemos los datos GeoJSON que pasamos desde la vista
+    const geojsonData = JSON.parse('{{ geojson_data|safe }}');
+
+    // Inicializamos el mapa
+    const map = L.map('dashboard-map').setView([12.8654, -85.2072], 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    // Añadimos los puntos al mapa
+    if (geojsonData && geojsonData.features.length > 0) {
+        L.geoJSON(geojsonData, {
+            pointToLayer: function (feature, latlng) {
+                return L.circleMarker(latlng, {
+                    radius: 8,
+                    fillColor: "#EA8E17", // Naranja
+                    color: "#000",
+                    weight: 1,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                });
+            },
+            onEachFeature: function (feature, layer) {
+                if (feature.properties) {
+                    const popupContent = `
+                        <strong>Problema:</strong> ${feature.properties.disease_name}<br>
+                        <strong>Fecha:</strong> ${feature.properties.date}
+                    `;
+                    layer.bindPopup(popupContent);
+                }
+            }
+        }).addTo(map);
+    }
+});
+</script>
+{% endblock %}

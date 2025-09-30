@@ -1,0 +1,63 @@
+{% extends "base_app.html" %}
+
+{% block title %}Nuevo Diagnóstico - AgroVision{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>Realizar Nuevo Diagnóstico</h2>
+    <p>Sube una foto clara de la hoja o tallo afectado para obtener un análisis preciso.</p>
+</header>
+
+<div class="form-card">
+    <div id="form-response-container">
+        <form method="post" enctype="multipart/form-data"
+              hx-post="{% url 'create_diagnosis' %}"
+              hx-target="#form-response-container"
+              hx-swap="outerHTML"
+              hx-indicator="body">
+            {% csrf_token %}
+
+            <h3>Subir Imagen del Cultivo</h3>
+            <p class="instructions">Formatos aceptados: JPG, PNG.</p>
+
+            <div class="file-upload-wrapper">
+                <!-- 1. El input de archivo real de Django. Lo ocultaremos con CSS. -->
+                {{ form.image }}
+
+                <!-- 2. Nuestro botón personalizado (una label) que activará el input real. -->
+                <label for="{{ form.image.id_for_label }}" class="file-upload-label">Seleccionar Archivo...</label>
+
+                <!-- 3. Un párrafo para mostrar el nombre del archivo seleccionado. -->
+                <p id="fileNameDisplay">Ningún archivo seleccionado</p>
+            </div>
+
+            <button type="submit" class="submit-button">Analizar Imagen</button>
+        </form>
+    </div>
+</div>
+
+<!-- Añadimos un bloque para scripts al final -->
+<script>
+    // 4. Obtenemos el input de archivo real generado por Django
+    const imageUploadInput = document.getElementById("{{ form.image.id_for_label }}");
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+    // 5. Escuchamos el evento 'change' en el input real
+    imageUploadInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+            fileNameDisplay.textContent = this.files[0].name;
+        } else {
+            fileNameDisplay.textContent = 'Ningún archivo seleccionado';
+        }
+    });
+</script>
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* 6. Ocultamos el input de archivo por defecto de Django */
+    #id_image {
+        display: none;
+    }
+</style>
+{% endblock %}

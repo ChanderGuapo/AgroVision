@@ -1,0 +1,95 @@
+<!-- diagnostics/templates/diagnostics/diagnosis_result.html -->
+{% extends "base_app.html" %}
+{% load custom_filters %}
+
+{% block title %}
+    {% if is_from_history %}
+        Detalle del Diagnóstico - AgroVision
+    {% else %}
+        Resultado del Diagnóstico - AgroVision
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<header class="{% if is_from_history %}detail-header{% else %}content-header{% endif %}">
+
+    <!-- Bloque Izquierdo: Título y Subtítulo -->
+    <div>
+        {% if is_from_history %}
+            <h2>Detalle del Diagnóstico</h2>
+        {% else %}
+            <h2>Resultado del Diagnóstico</h2>
+        {% endif %}
+        <p>Análisis completado por AgroVision IA el {{ diagnosis.created_at|date:"d M, Y" }}.</p>
+    </div>
+
+    <!-- Bloque Derecho: Botón (solo si vienes del historial) -->
+    {% if is_from_history %}
+        <a href="{% url 'diagnosis_history' %}" class="back-button">← Volver al Historial</a>
+    {% endif %}
+
+</header>
+
+
+<div class="result-grid">
+    <!-- Columna Izquierda: Imagen (sin cambios) -->
+    <div class="card image-card">
+        <h3>Imagen Analizada</h3>
+        <img src="{{ diagnosis.image.url }}" alt="Imagen del cultivo analizada">
+        <p class="image-caption">Enviado: {{ diagnosis.created_at|date:"d M, Y, P" }}</p>
+    </div>
+
+    <!-- Columna Derecha: Detalles del Resultado (sin cambios en la lógica interna) -->
+    <div class="card result-details">
+        <h3>Análisis Fitosanitario</h3>
+
+        {% if diagnosis.result and diagnosis.result.enfermedad_o_plaga != "No identificado" %}
+            <div class="detail-item">
+                <span class="detail-label">Diagnóstico Preliminar:</span>
+                <span class="detail-value">{{ diagnosis.result.enfermedad_o_plaga }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Nivel de Confianza (IA):</span>
+                {% with confidence=diagnosis.result.confianza|lower %}
+                <span class="detail-value confidence-badge {{ confidence }}">{{ diagnosis.result.confianza|default:"N/A" }}</span>
+                {% endwith %}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Descripción de Síntomas:</span>
+                <div class="detail-value">{{ diagnosis.result.descripcion|linebreaks }}</div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Tratamiento Sugerido:</span>
+                <div class="treatment-plan">
+                    {{ diagnosis.result.tratamiento_sugerido|to_list }}
+                </div>
+            </div>
+        {% else %}
+            <div class="detail-item">
+                <span class="detail-label">Diagnóstico Preliminar:</span>
+                <span class="detail-value">No Identificado</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Nivel de Confianza (IA):</span>
+                {% with confidence=diagnosis.result.confianza|lower %}
+                <span class="detail-value confidence-badge {{ confidence }}">{{ diagnosis.result.confianza|default:"N/A" }}</span>
+                {% endwith %}
+            </div>
+            <div class="detail-item">
+                <p>No hemos podido identificar un problema con certeza a partir de la imagen proporcionada.</p>
+                <p><strong>Sugerencia:</strong> Intenta subir una nueva foto que sea más clara, esté bien iluminada y enfocada en el área afectada.</p>
+            </div>
+        {% endif %}
+
+        <!-- Botón de acción dinámico -->
+        <div class="action-button-wrapper">
+            {% if is_from_history %}
+                {# No mostramos ningún botón extra aquí, ya que el de "Volver" está arriba #}
+            {% else %}
+                <a href="{% url 'create_diagnosis' %}" class="action-button">Realizar Otro Diagnóstico</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

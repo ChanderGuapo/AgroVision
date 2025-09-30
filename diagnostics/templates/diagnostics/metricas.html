@@ -1,0 +1,85 @@
+<!-- diagnostics/templates/diagnostics/metricas.html -->
+{% extends "base_app.html" %}
+{% load static %}
+
+{% block title %}Métricas - AgroVision{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>Métricas de la Plataforma</h2>
+    <p>Un resumen de toda la actividad en AgroVision.</p>
+</header>
+
+<div class="dashboard-grid">
+    <!-- Tarjeta para el Total de Productores -->
+    <div class="card stat-item">
+        <h3>Productores Registrados</h3>
+        <p class="value">{{ total_users }}</p>
+    </div>
+
+    <!-- Tarjeta para el Total de Diagnósticos -->
+    <div class="card stat-item">
+        <h3>Diagnósticos Totales</h3>
+        <p class="value">{{ total_diagnoses }}</p>
+    </div>
+
+    <!-- Tarjeta con el Enlace al Mapa -->
+    <div class="card cta-card">
+        <h3>Análisis Geográfico</h3>
+        <p>Visualiza todos los reportes en el mapa interactivo.</p>
+        <a href="{% url 'mapa' %}" class="cta-button" style="margin-top: 1em;">Ir al Mapa</a>
+    </div>
+</div>
+
+<!-- Tarjeta para el Gráfico -->
+<div class="card" style="margin-top: 2em;">
+    <h3>Top 5 Enfermedades Diagnosticadas</h3>
+    <!-- El gráfico se dibujará en este canvas -->
+    <canvas id="topDiseasesChart"></canvas>
+</div>
+
+<!-- Importamos la librería Chart.js desde un CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('topDiseasesChart').getContext('2d');
+        const chartLabels = {{ chart_labels|safe }};
+        const chartData = {{ chart_data|safe }};
+
+        new Chart(ctx, {
+            type: 'bar', // Tipo de gráfico: barras
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: '# de Diagnósticos',
+                    data: chartData,
+                    backgroundColor: 'rgba(74, 175, 71, 0.2)', // Verde con transparencia
+                    borderColor: 'rgba(74, 175, 71, 1)', // Verde sólido
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            // Asegura que el eje Y solo muestre números enteros
+                            stepSize: 1
+                        }
+                    }
+                },
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Distribución de Diagnósticos'
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!-- diagnostics/templates/diagnostics/ingresar_plaga.html -->
+{% extends "base_app.html" %}
+
+{% block title %}Reportar Nueva Plaga - AgroVision{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>Reportar Nueva Plaga o Enfermedad</h2>
+    <p>Contribuye al mapa de AgroVision reportando un problema desde tu ubicación.</p>
+</header>
+
+<div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Mensaje de estado de geolocalización -->
+        <p id="geo-status" style="font-style: italic; text-align: center; margin-bottom: 1.5em;">Obteniendo tu ubicación...</p>
+
+        {{ form.as_p }}
+
+        <button type="submit" class="submit-button" id="submit-btn" disabled>Enviar Reporte</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const statusElement = document.getElementById('geo-status');
+        const latInput = document.getElementById('id_latitud');
+        const lonInput = document.getElementById('id_longitud');
+        const submitButton = document.getElementById('submit-btn');
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    // Éxito: Rellenamos los campos ocultos
+                    latInput.value = position.coords.latitude;
+                    lonInput.value = position.coords.longitude;
+
+                    // Actualizamos el mensaje y habilitamos el botón
+                    statusElement.textContent = '✅ Ubicación obtenida con éxito.';
+                    statusElement.style.color = 'green';
+                    submitButton.disabled = false;
+                },
+                function(error) {
+                    // Error: Mostramos un mensaje al usuario
+                    statusElement.textContent = '⚠️ No se pudo obtener la ubicación. Por favor, activa los permisos de geolocalización en tu navegador para poder reportar.';
+                    statusElement.style.color = 'red';
+                }
+            );
+        } else {
+            statusElement.textContent = '⚠️ La geolocalización no es compatible con tu navegador.';
+            statusElement.style.color = 'red';
+        }
+    });
+</script>
+{% endblock %}

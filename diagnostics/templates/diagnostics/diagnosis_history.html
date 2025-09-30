@@ -1,0 +1,40 @@
+<!-- diagnostics/templates/diagnostics/diagnosis_history.html -->
+{% extends "base_app.html" %}
+
+{% block title %}Mi Historial de Diagnósticos{% endblock %}
+
+{% block content %}
+
+<div class="content-header">
+    <h2>Mi Historial de Diagnósticos</h2>
+</div>
+
+{% if diagnoses %}
+    <div class="history-list">
+        {% for diagnosis in diagnoses %}
+            <div class="history-card">
+                <div class="history-card-image">
+                    <img src="{{ diagnosis.image.url }}" alt="Imagen del diagnóstico">
+                </div>
+                <div class="history-card-info">
+                    <h3>{{ diagnosis.result.enfermedad_o_plaga|default:"Diagnóstico Pendiente" }}</h3>
+                    <p><strong>Fecha:</strong> {{ diagnosis.created_at|date:"d M Y, H:i" }}</p>
+                    <p><strong>Confianza:</strong> {{ diagnosis.result.confianza|default:"N/A" }}</p>
+                </div>
+                <div class="history-card-action">
+                    <a href="{% url 'diagnosis_detail' pk=diagnosis.pk %}" class="button-primary">
+                        Ver Detalle
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card-empty-state">
+        <h2>¡Aún no has realizado ningún diagnóstico!</h2>
+        <p>Tu historial está vacío. ¡Sube una foto de tu cultivo para empezar a construir tu registro!</p>
+        <a href="{% url 'create_diagnosis' %}" class="button-success">Hacer mi primer diagnóstico</a>
+    </div>
+{% endif %}
+
+{% endblock %}
